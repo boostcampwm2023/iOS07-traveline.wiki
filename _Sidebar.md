@@ -9,7 +9,7 @@
 - [백로그](https://spiky-rat-16e.notion.site/6582d9f15bb94c088d75e7a2c23a98c7?v=bdc81d7098c24f469781f508acbeba94&pvs=4)
 - [기능 목록](https://spiky-rat-16e.notion.site/7f117e2a8a264038927fc7c9e05e3fd3?v=035d98cd7c3748b2a1e3f714329d4ecf&pvs=4)
 
-📁 학습공유
+📁 아카이브
 - [iOS](https://spiky-rat-16e.notion.site/1d4ba8d3b7834b4782b1731b497c7b1e?v=d7f22f54eb26494dbb03261769841b7e&pvs=4)
 
 🫶🏻 팀 기록
