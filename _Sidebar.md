@@ -1,4 +1,4 @@
-## [[둥글둥글 개발일지 🔗|https://github.com/boostcampwm2023/iOS07-Trapture/wiki#trapture-%ED%8C%80-%EC%86%8C%EA%B0%9C]]
+### [[둥글둥글 개발일지 🔗|https://github.com/boostcampwm2023/iOS07-Trapture/wiki#trapture-%ED%8C%80-%EC%86%8C%EA%B0%9C]]
 
 📚 문서
 - [팀 그라운드룰](https://spiky-rat-16e.notion.site/5b8902f027794658a8c0f220eb5841b4?pvs=4)
