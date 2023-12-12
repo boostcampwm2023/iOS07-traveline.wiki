@@ -11,6 +11,10 @@
 
 ⭐ _**Nginx 환경 파일에서 client_max_body_size로 허용하는 request body 크기를 설정하자!**_ ⭐
 
+<br>
+<br>
+<br>
+
 ## 이슈
 
 > 클라이언트에서만 발생하는 413 Content Too Large 에러
@@ -23,6 +27,10 @@
    ) 
    ```
 - 게다가 로컬(localhost)로 테스트하면 이미지 업로드 정상 동작
+
+<br>
+<br>
+<br>
 
 ## 원인 파악
 
@@ -83,6 +91,10 @@
 - 왜냐하면 에러 응답이 Nest에서 생성하는 JSON 형식이 아니며,
 - `<center>nginx/1.18.0 (Ubuntu)</center>`라며 대놓고 Nginx의 에러임을 밝히고 있다.
 
+<br>
+<br>
+<br>
+
 ## 트러블슈팅
 
 ### Nginx: client_max_body_size (default `1MB`)
@@ -99,12 +111,15 @@
 
 - `/etc/nginx/sites-enabled/default`에 `client_max_body_size 10MB` 추가
 
-
-### 문제 해결 성공
+### 문제 해결, 성공!
 
 ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/62174395/9730749a-23a2-4fb9-a44e-a71acb5ffc36)
 
 - 2.98MB 크기의 이미지 업로드 시에도 정상 동작!
+
+<br>
+<br>
+<br>
 
 ## client_max_body_size 테스트
 
