@@ -58,9 +58,9 @@ extension HomeViewModel {
 ```
 
 <br>
-다만, `Concurrency`에서 `Combine`으로 변환하는 작업 자체가 그다지 부드럽진 않은 것 같았어요.
+다만, Concurrency에서 Combine으로 변환하는 작업 자체가 그다지 부드럽진 않은 것 같았어요.
 
-예를 들어, `Concurrency`는 `Combine`의 `Future`를 대체할 수 있다고 공식문서에서 얘기하는데 결국 `Combine`으로 변환하는 작업에서 `Future`를 사용하게 된다던지..
+예를 들어, Concurrency는 Combine의 Future를 대체할 수 있다고 공식문서에서 얘기하는데 결국 Combine으로 변환하는 작업에서 Future를 사용하게 된다던지..
 
 <br>
 <img width="1000" src="https://github.com/boostcampwm2023/iOS07-traveline/assets/51712973/dce15436-75ea-47ed-a8fe-5ea6bd7a1b21">
