@@ -17,7 +17,9 @@
 - 클라이언트 측에서 API를 붙인 후, 사진 업로드 테스트 시 413 에러가 계속 발생
 - 그러나 Nest에서는 이미지 크기를 최대 10MB까지 허용하도록 설정
    ```typescript
-   @UseInterceptors(FileInterceptor('image', { limits: { fileSize: 1024 * 1024 * 10 } })) 
+   @UseInterceptors(
+       FileInterceptor('image', { limits: { fileSize: 1024 * 1024 * 10 } })
+   ) 
    ```
 - 게다가 로컬(localhost)로 테스트하면 이미지 업로드 정상 동작
 
