@@ -7,6 +7,23 @@
 
 우리 앱의 컬러와 컨셉에 맞는 재사용 가능한 컴포넌트를 사용하여 개발 시간을 단축하고 효율성을 높이고자 했습니다. TLNavigationBar, TLBottomSheet 등을 사용해 비슷한 요소에 대한 반복을 줄여, 실제로 반복되는 코드를 줄이고 사용성을 높였습니다.
 
+# TLLabel
+
+traveline의 폰트와 사이즈가 적용된 TLLabel입니다. 
+
+## 가이드라인
+
+### 기본 사용법
+
+사용하고자하는 폰트와 컬러를 인스턴스 생성 시 설정해주면 TLLabel을 사용할 수 있습니다.
+
+```swift
+let titleLabel: TLLabel = .init(font: TLFont.body2, color: TLColor.main)
+```
+
+텍스트 설정이나 색상 변경같은 자주 사용하는 기능을 함수로 작성해둬 편의성을 높였습니다. 텍스트를 변경할 때는 `setText(to:)` 를 사용하여 변경합니다. 폰트 컬러를 변경할 때는 `setColor(to:)` 를 사용하여 변경합니다. 폰트를 변경할 때는 `setFont(to:)` 를 사용하여 변경합니다.
+
+
 # TLNavigationBar
 
 TLNavigationBar는 저희가 사용하는 뷰에서 화면 상단에 위치한 UI 요소입니다. 뒤로가기나 완료, 타이틀 등의 요소에 공통적인 디자인 효과를 적용해 재사용하고 싶어 저희만의 TLNavigationBar를 만들게 되었습니다. 네비게이션 바가 필요한 곳에서 기존 네비게이션바를 대신해서 사용하고 있습니다.
