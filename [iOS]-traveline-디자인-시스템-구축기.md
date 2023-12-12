@@ -216,11 +216,36 @@ extension ViewController: TLBottomSheetDelegate {
 
 # TLToastView
 
+TLToastView는 유저들의 여러 액션에 대한 결과를 간단히 알려주고 싶을 때 사용하려고 공용 컴포넌트로 만들어 사용하게 됐습니다. 기본적인 동작은 1.5초간 딜레이되어 화면 하단에 노출되고, 1.0초동안 천천히 사라지는 동작을 수행합니다.
+
 ## 가이드라인
 
 ### 기본 사용법
 
-TLToastView는 기본적으로 success, failure 두가지 타입이 있습니다. 
+TLToastView는 기본적으로 success, failure 두가지 타입이 있습니다. success 타입 사용시 보라계열의 토스트 알림이 뜨고, failure 타입 사용시 붉은색계열의 토스트 알림이 뜹니다.
+기본 사용 방법은 토스트 메시지를 띄우기 원하는 곳에서 TLToastView를 만들고 TLToastView의 show함수 안에 토스트를 띄울 뷰를 입력하면 됩니다.
+
+예를 들어, TimelineVC에서 수정하기 버튼을 눌렀을 때, 토스트를 띄우고 싶다면 아래와 같이 사용하시면 됩니다.
+
+```swift
+//        ...
+    private func setNavigationRightButton(isOwner: Bool) {
+        var menuItems: [UIAction] = []
+        
+        if isOwner {
+            menuItems = [
+                .init(title: Literal.Action.modify, handler: { _ in
+                    // TODO: - 수정하기 연결
+                    let toast = TLToastView(message: "타임라인 작성을 완료했어요!")
+                    toast.show(in: self.view)
+                }),
+                .init(title: Literal.Action.delete, attributes: .destructive, handler: { _ in
+                    // TODO: - 삭제하기 연결
+                })
+            ]
+        }
+//         ...
+```
 
 # TLList
 
