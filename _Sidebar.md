@@ -11,6 +11,7 @@
 
 ### 📁 아카이브
 - [iOS](https://spiky-rat-16e.notion.site/1d4ba8d3b7834b4782b1731b497c7b1e?v=d7f22f54eb26494dbb03261769841b7e&pvs=4)
+- [BE](https://www.notion.so/4d99880375e242b1864fe01910ace368?v=66b06cd7ff07408fa0e7a5dd80104c6b)
 
 ### 🫶🏻 팀 기록
 - [회의록](https://spiky-rat-16e.notion.site/bd676cad762c4cffa7b081c65939b0c5?v=76fe42efa9f1497b98764bf47ff47598&pvs=4)
