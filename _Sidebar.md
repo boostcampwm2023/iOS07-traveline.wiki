@@ -1,7 +1,7 @@
 # 둥글둥글 개발일지
 
 ## 📚 문서
-- [팀 그라운드룰](https://spiky-rat-16e.notion.site/5b8902f027794658a8c0f220eb5841b4?pvs=4)
+- [팀 그라운드룰](https://github.com/boostcampwm2023/iOS07-traveline/wiki/%ED%8C%80-%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
 - [GitHub 컨벤션](https://spiky-rat-16e.notion.site/1eb2d5f38169445eae921d82346d2cab?pvs=4)
 - [기획/디자인](https://www.figma.com/file/RrmfjBTxuLMAYRiXrbKQSW/Tapture?type=design&node-id=0%3A1&mode=design&t=vm76thEI38WbsoTq-1)
 
