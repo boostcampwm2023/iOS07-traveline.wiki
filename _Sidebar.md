@@ -2,7 +2,7 @@
 
 ## 📚 문서
 - [팀 그라운드룰](https://github.com/boostcampwm2023/iOS07-traveline/wiki/%ED%8C%80-%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
-- [GitHub 컨벤션](https://spiky-rat-16e.notion.site/1eb2d5f38169445eae921d82346d2cab?pvs=4)
+- [GitHub 컨벤션](https://github.com/boostcampwm2023/iOS07-traveline/wiki/GitHub-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [기획/디자인](https://www.figma.com/file/RrmfjBTxuLMAYRiXrbKQSW/Tapture?type=design&node-id=0%3A1&mode=design&t=vm76thEI38WbsoTq-1)
 
 ### 📃 백로그
