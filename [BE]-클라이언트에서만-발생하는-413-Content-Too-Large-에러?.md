@@ -3,7 +3,7 @@
 2. [이슈](#이슈)
 3. [원인 파악](#원인-파악)
 4. [트러블슈팅](#트러블슈팅)
-5. [테스트](#테스트)
+5. [client_max_body_size 테스트](#client_max_body_size-테스트)
 6. [소감](#소감)
 
 ## 결론
@@ -97,4 +97,25 @@
 - `/etc/nginx/sites-enabled/default`에 `client_max_body_size 10MB` 추가
 
 
-### 테스트
+### 문제 해결 성공
+
+![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/62174395/9730749a-23a2-4fb9-a44e-a71acb5ffc36)
+
+- 2.98MB 크기의 이미지 업로드 시에도 정상 동작!
+
+## client_max_body_size 테스트
+
+- 구글링하면 다들 `client_max_body_size`로 업로드하는 이미지 크기를 제한할 수 있다고 함
+- 그러나 이름에 나와 있듯, 업로드하는 이미지뿐만 아니라 그 외 데이터 필드를 포함한 **전체 Body 크기**를 제한하는 것 아닌가?
+
+|파일 크기 10MB|10MB 업로드 요청|
+|:--:|:--:|
+|![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/62174395/dfa88b2a-1b65-41b0-9fb8-1fa508e8c7d7)|![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/62174395/d057c09c-09e8-4d15-bf3e-7cf04b11c000)|
+
+- 따라서 10MB 이미지로 API 요청 테스트 실행
+- 결과는 `413` 에러
+
+> 다들 대충 body size 제한이 image size 제한이라고 퉁쳐서 말하는구나...
+
+- 내가 원하는, 딱 이미지 자체 사이즈만을 제한하는 프로퍼티는 찾지 못해 아쉽지만
+- 이미지 제외 텍스트 크기는 크지 않을 테니, 나름 10MB 비스무리한 크기의 이미지까지 허용하도록 설정 완료...!
