@@ -6,7 +6,7 @@
 `Combine`은 데이터 스트리밍을 조작하고 구독하는 것에 최적화 되어있다는 느낌을,<br>
 `Concurrency` 는 단발성 비동기 응답을 한 번 받는 것에 집중한다는 느낌을 받게 되었습니다.
 
-그래서 이번 프로젝트에서는 `Combine`은 UI Binding에, `Concurrency`는 네트워크 통신에 활용하기로 했습니다.
+그래서 이번 프로젝트에서는 각 장점을 살려 `Combine`은 UI Binding에, `Concurrency`는 네트워크 통신에 활용해보기로 했습니다.
 
 <br>
 
