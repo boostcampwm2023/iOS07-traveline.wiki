@@ -1,22 +1,22 @@
-## [[둥글둥글 개발일지 🔗|https://github.com/boostcampwm2023/iOS07-Trapture/wiki#trapture-%ED%8C%80-%EC%86%8C%EA%B0%9C]]
+# [[둥글둥글 개발일지 🔗|https://github.com/boostcampwm2023/iOS07-Trapture/wiki#trapture-%ED%8C%80-%EC%86%8C%EA%B0%9C]]
 
-### 📚 문서
+## 📚 문서
 - [팀 그라운드룰](https://spiky-rat-16e.notion.site/5b8902f027794658a8c0f220eb5841b4?pvs=4)
 - [컨벤션](https://spiky-rat-16e.notion.site/1eb2d5f38169445eae921d82346d2cab?pvs=4)
 - [기획/디자인](https://www.figma.com/file/RrmfjBTxuLMAYRiXrbKQSW/Tapture?type=design&node-id=0%3A1&mode=design&t=vm76thEI38WbsoTq-1)
 
-### 📃 백로그
+## 📃 백로그
 - [백로그](https://spiky-rat-16e.notion.site/6582d9f15bb94c088d75e7a2c23a98c7?v=bdc81d7098c24f469781f508acbeba94&pvs=4)
 - [기능 목록](https://spiky-rat-16e.notion.site/7f117e2a8a264038927fc7c9e05e3fd3?v=035d98cd7c3748b2a1e3f714329d4ecf&pvs=4)
 
-### 📁 아카이브
+## 📁 아카이브
 - [iOS](https://spiky-rat-16e.notion.site/1d4ba8d3b7834b4782b1731b497c7b1e?v=d7f22f54eb26494dbb03261769841b7e&pvs=4)
 
-### 🫶🏻 팀 기록
+## 🫶🏻 팀 기록
 - [회의록](https://spiky-rat-16e.notion.site/bd676cad762c4cffa7b081c65939b0c5?v=76fe42efa9f1497b98764bf47ff47598&pvs=4)
 - [데일리 스크럼](https://spiky-rat-16e.notion.site/9e07c66532554749a976ac7ecbc4817a?v=141d6d3973dc4de2be68d975092a075b&pvs=4)
 - [회고록](https://spiky-rat-16e.notion.site/121bc681ccb349e7a68aeb375d76ceb9?v=fe595e33c9cf4addbb8f044147c628d5&pvs=4)
 
-### 🔥 우리의 도전
-#### 🍎 iOS의 도전들
+## 🔥 우리의 도전
+### 🍎 iOS의 도전들
 - [단방향 플로우 ViewModel 구현기](https://github.com/boostcampwm2023/iOS07-traveline/wiki/%5BiOS%5D-%EB%8B%A8%EB%B0%A9%ED%96%A5-%ED%94%8C%EB%A1%9C%EC%9A%B0-ViewModel-%EA%B5%AC%ED%98%84%EA%B8%B0)
