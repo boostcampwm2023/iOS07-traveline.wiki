@@ -62,3 +62,9 @@ shadowView.addGestureRecognizer(swipeGesture)
 
 ### 스크린샷
 <image src=https://github.com/boostcampwm2023/iOS07-traveline/assets/91725382/4431c6c8-38d2-4d44-b040-540360c4557f width=300>
+
+
+### 참조
+
+[#141 사이드바 UI 작업 관련 PR](https://github.com/boostcampwm2023/iOS07-traveline/pull/141)  
+[#345 사이드바 개선 작업 관련 PR](https://github.com/boostcampwm2023/iOS07-traveline/pull/345)  
