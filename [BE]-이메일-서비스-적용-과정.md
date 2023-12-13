@@ -98,6 +98,185 @@ Sendgrid와 Mailchimp의 경우 한국어 자료를 찾을 수 없어서 후순�
       }),
     })
   ```
+- 의존성 설정을 하고 나면 바로 메일 전송이 가능하다. 
+  ```tsx
+  await this.mailerService.sendMail({
+    to: user.email,
+    subject: '[traveline] 새로운 환경 로그인 안내',
+    template: '../views/email',
+    context: {
+      username: user.name,
+      id: user.id,
+      newIp: ipAddress,
+    },
+  });
+  ```
+  `MailerService`는 따로 정의할 필요 없이 코드 상단에서
+  ```tsx
+  import { MailerService } from '@nestjs-modules/mailer';
+  ```
+  이렇게 `import` 해서 사용 가능하다.
+
+### 이메일 서비스 이용
+- AWS SES 이용 신청
+
+  1. 시작하기를 눌러 서비스 이용을 시작한다.
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/add0303b-58d4-41cf-b338-fe5ff0c12d23)
+
+  2. 인증용 이메일을 입력한다.
+
+     메일 수신이 가능한 이메일이면 어느 이메일이든 상관 없다.
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/6a6908ad-4bf2-4cc4-bf99-277d832296e5)
+  
+  3. 내 사이트 도메인을 입력한다.
+  
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/75ebf2a9-fee7-49b8-8a36-21a44bd5ab94)
+  4. 시작하기
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/5c21bbe3-867e-46df-b811-0ef0b0039903)
+  5. 이메일 인증 작업
+
+     입력한 이메일의 수신함을 확인한다.
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/cbd0372f-8726-491f-b626-e3db8b100b26)
+
+     메일함에 도착한 링크를 클릭하여 메일주소를 인증한다.
+
+     ![화면 캡처 2023-12-13 180229](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/b6f46821-8b86-4516-a0a7-e8f4ad6166fe)
+
+     이메일 주소가 확인처리된다.
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/324fcb66-9bfc-4f9c-81fd-6c89d78bd427)
+  6. 전송 도메인 확인 작업
+
+     DNS 레코드 가져오기
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/7687c76e-b110-4523-a7ab-6a971710702e)
+
+     여기 적힌 CNAME을 네임서버에 등록한다.
+
+     우리는 네임서버로 가비아를 이용했는데, 가비아 기준 '이름' 부분에 _domainkey 까지만 적어주면 된다. (뒤의 .traveline.store는 생략해야 한다.) '값'은 맨 마지막에 마침표를 적어서 추가해주면 된다.
+
+     ![스크린샷 2023-12-13 181113](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/38a18c7d-d688-4b30-a8d1-1d12c6015793)
+
+     등록하고 하루 정도 지나면 전송 도메인 확인이 완료된다.
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/f1d8d8bd-944f-42be-81ff-c18b2546a338)
+  7. 프로덕션 엑세스 요청
+
+     이메일 전송을 위해 프로덕션 엑세스를 요청한다.
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/83b5566c-0385-41d8-9e45-1190da6e8f57)
+
+     폼을 채워 제출하고 하루 정도 기다린다.
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/4e9f39ad-75a2-43da-aa77-fdcc4d29a682)
+
+     이제 이메일 전송이 가능하다. 한도 증가가 필요할 경우 추가 요청이 필요하다.
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/65c9eb46-34f0-4d4e-ac6a-7f3655a97d18)
+- aws-sdk 모듈 설치 
+  ```shell
+  npm install aws-sdk
+  ```
+- Email Module, Service 생성
+  ```shell
+  nest g mo email
+  nest g s email
+  ```
+- EmailService 작성
+  ```tsx
+  import * as AWS from 'aws-sdk';
+  import * as ejs from 'ejs';
+
+  export class EmailService {
+    private readonly ses: AWS.SES = new AWS.SES({
+      region: process.env.AWS_REGION,
+      credentials: {
+        accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+      },
+    });
+
+    async sendEmail(email: string, title: string, html: string) {
+      //메일 주소, 메일 제목, 렌더링 된 본문 html string을 받아온다.
+      const sendEmailParams: AWS.SES.SendEmailRequest = {
+        Destination: {
+          CcAddresses: [], //숨은 참조 주소
+          ToAddresses: [email], // 받을 사람의 이메일
+        },
+        Message: {
+          Body: {
+            Html: {
+              //본문을 html로 보내고 싶었기 때문에 html로적었다. plain text로 전송하고 싶을 경우 Text:{}와 같이 적어주면 된다.
+              Charset: 'UTF-8',
+              Data: html,
+            },
+          },
+          Subject: {
+            Charset: 'UTF-8',
+            Data: title,
+          },
+        },
+        Source: 'no-reply@traveline.store', //발신자 이메일주소, 실존하지 않는 이메일이어도 괜찮다.
+        ReplyToAddresses: [],
+      };
+      const result = await this.ses.sendEmail(sendEmailParams).promise();
+      return result;
+    }
+
+    async template(ejsFileName: string, data: object) {
+      //이메일 본문을 ejs -> html string 렌더링하는 함수이다.
+      //템플릿을 쓰지 않을 경우 사용하지 않아도 좋다.
+      //data 변수에는 ejs 렌더링에 필요한 변수들이 들어있다.
+      const path = __dirname + '/../../views/' + ejsFileName; // ejs 파일 경로
+
+      let html;
+      await ejs.renderFile(path, data, async (err, res) => {
+        if (!err) {
+          html = res;
+        }
+      });
+      return html;
+    }
+  }
+
+  ```
+
+여기까지 하고 끝난 줄 알았으나, 애플 로그인 시 이메일 가리기 옵션을 선택한 사용자에게는 메일이 전송되지 않는다는 사실을 알게 되었다. 가리기 처리 된 이메일로 메일을 전송하고 싶으면 애플 개발자 계정에 DKIM 서명과 SPF 인증이 완료된 도메인을 등록하여야 한다는 것을 알게 되었다. (당연한 사실이지만, 이메일 전송에 쓸 주소의 도메인에 DKIM 서명과 SPF 인증을 진행해야 한다!) SES의 전송 도메인 확인 과정에서 DKIM 서명은 완료하였고, SPF 인증만 통과하면 되었다.
+
+애플의 공식문서에 의하면, 이메일 서비스를 이용하는 경우에는 SPF 기록이  "v=spf1 include:amazonses.com ~all"와 같으면 된다고 하였다.
+
+![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/18ad7800-176f-4295-96dc-22f578d21500)
+
+AWS의 [이 문서](https://docs.aws.amazon.com/ko_kr/ses/latest/dg/send-email-authentication-spf.html)를 참고한 결과 [AWS SES에서 MAIL FROM 설정](https://docs.aws.amazon.com/ko_kr/ses/latest/dg/mail-from.html)을 통해 SPF 인증을 받을 수 있음을 알게 되었고, MAIL FROM 작업을 진행하였다.
+
+- MAIL FROM 설정
+  1. AWS SES 콘솔 우측의 `확인된 자격증명`으로 이동한다.
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/23fcdfc3-dd1f-4a3c-9cb5-1344820de169)
+  2. 도메인을 클릭하면 인증 관련 정보가 뜬다.
+
+     나는 이미 인증 작업을 완료하여 아래 화면과 같이 뜬다.
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/e585e3ec-f6f1-4e77-93cd-1d7f2cdee3e5)
+  3. MAIL FROM 도메인을 지정해준다.
+
+     나는 대충 `mail.traveline.store`로 설정했는데 사실 하위 도메인은 뭘로 하든 크게 상관 없을 것 같다.
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/05962ddb-f0c0-430f-b640-e846a75a6a89)
+
+
+
+ 
+
+
+
+
+
+
+
+
 
 
 
