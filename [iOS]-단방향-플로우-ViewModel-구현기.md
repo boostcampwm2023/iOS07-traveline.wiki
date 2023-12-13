@@ -56,7 +56,7 @@
 <br>
 
 ## 🌏 traveline만의 ViewModel 만들기
-MVI 패턴이 실제 안드로이드에서 굉장히 널리 알려진 패턴이기에 여러 안드로이드 자료들과 iOS에서 가장 유명한 단방향 플로우 아키텍쳐인 ReactorKit을 살펴보며 구현해나갔습니다.
+MVI 패턴 관련 안드로이드 자료들과 iOS의 단방향 플로우 아키텍쳐인 ReactorKit을 살펴보며 구현해나갔습니다.
 
 가장 먼저 Action, SideEffect, State 총 3가지의 상태가 필요했습니다.
 
