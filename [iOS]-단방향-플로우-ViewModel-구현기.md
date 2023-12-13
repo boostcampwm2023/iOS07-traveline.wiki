@@ -1,3 +1,17 @@
+<br>
+
+[？ 단방향 플로우 도입 배경](#？-단방향-플로우-도입-배경)
+
+[🌏 traveline만의 ViewModel 만들기](##🌏-traveline만의-ViewModel-만들기)
+
+[🚨 하나의 Action에서 여러 SideEffect가 발생한다면 ?](#🚨-하나의-Action에서-여러-SideEffect가-발생한다면-?)
+
+[🚨 SideEffect에서 다시 Action이 생길 수 있다고 ?](#🚨-SideEffect에서-다시-Action이-생길-수-있다고-?)
+
+[🚨 State가 바로 업데이트되지 않는다고 ?](#🚨-State가-바로-업데이트되지-않는다고-?)
+
+<br>
+
 ## ？ 단방향 플로우 도입 배경
 저희 둥글둥글 팀은 MVVM + CleanArchitecture 구조로 프로젝트를 진행하고 있습니다.
 
