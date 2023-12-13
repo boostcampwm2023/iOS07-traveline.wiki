@@ -44,8 +44,10 @@ final class TLMarkerAnnotation: NSObject, MKAnnotation {
 
 ## 🚨 마커 이미지의 위치?
 실제로 지도에 마커를 그렸을 때 마커 이미지의 위치가 기대한 것과 다르게 나오는 문제가 있었습니다.  
-마커 이미지의 아랫변 가운데 부분이 위치를 가리키도록 하고 싶었는데, 현재는 마커 이미지의 중앙이 위치를 가리키고 있었습니다.  
-그 과정에서 annotationView의 centerOffset을 바꿔줄 수 있다는 걸 알게 되어 아래와 같이 처리해줄 수 있었습니다! 🙂
+
+마커 이미지의 아랫변 가운데 부분이 위치를 가리키도록 하고 싶었는데, 현재는 마커 이미지의 중앙이 위치를 가리키고 있었어요.  
+
+그 과정에서 annotationView의 `centerOffset`을 바꿔줄 수 있다는 걸 알게 되어 아래와 같이 처리해줄 수 있었습니다! 🙂
 
 ~~~swift
 func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
