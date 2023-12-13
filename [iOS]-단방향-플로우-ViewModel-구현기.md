@@ -200,7 +200,7 @@ class BaseViewModel<Action: BaseAction, SideEffect: BaseSideEffect, State: BaseS
 
 <br>
 
-### 🚨 하나의 Action에서 여러 SideEffect가 발생한다면?
+## 🚨 하나의 Action에서 여러 SideEffect가 발생한다면?
 개발을 하는 도중에 사용자에 Action에 대해서 여러 개의 SideEffect가 발생하는 경우가 생겼습니다.
 
 처음 직면하게 된 상황은 버튼을 탭했을 때,
