@@ -1,10 +1,10 @@
 <br>
 
-1. [？ 단방향 플로우 도입 배경](#-단방향-플로우-도입-배경)
-2. [🌏 traveline만의 ViewModel 만들기](#-traveline만의-ViewModel-만들기)
-3. [🚨 하나의 Action에서 여러 SideEffect가 발생한다면?](#-하나의-Action에서-여러-SideEffect가-발생한다면?)
-4. [🚨 SideEffect에서 다시 Action이 생길 수 있다고?](#-SideEffect에서-다시-Action이-생길-수-있다고?)
-5. [🚨 State가 바로 업데이트되지 않는다고?](#-State가-바로-업데이트되지-않는다고?)
+- [？ 단방향 플로우 도입 배경](#---------------)
+- [🌏 traveline만의 ViewModel 만들기](#---traveline---viewmodel----)
+  * [🚨 하나의 Action에서 여러 SideEffect가 발생한다면?](#-------action------sideeffect--------)
+  * [🚨 SideEffect에서 다시 Action이 생길 수 있다고?](#---sideeffect------action-----------)
+  * [🚨 State가 바로 업데이트되지 않는다고?](#---state-----------------)
 
 <br>
 
