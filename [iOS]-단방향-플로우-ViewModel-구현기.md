@@ -172,7 +172,7 @@ class BaseViewModel<Action: BaseAction, SideEffect: BaseSideEffect, State: BaseS
             .store(in: &cancellables)
     }
     
-		/// View에서 action을 받는 메서드
+    /// View에서 action을 받는 메서드
     func sendAction(_ action: Action) {
         actions.send(action)
     }
