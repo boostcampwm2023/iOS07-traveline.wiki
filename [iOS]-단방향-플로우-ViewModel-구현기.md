@@ -2,9 +2,9 @@
 
 1. [？ 단방향 플로우 도입 배경](#-단방향-플로우-도입-배경)
 2. [🌏 traveline만의 ViewModel 만들기](#-traveline만의-ViewModel-만들기)
-3. [🚨 하나의 Action에서 여러 SideEffect가 발생한다면 ?](#-하나의-Action에서-여러-SideEffect가-발생한다면-?)
-4. [🚨 SideEffect에서 다시 Action이 생길 수 있다고 ?](#-SideEffect에서-다시-Action이-생길-수-있다고-?)
-5. [🚨 State가 바로 업데이트되지 않는다고 ?](#-State가-바로-업데이트되지-않는다고-?)
+3. [🚨 하나의 Action에서 여러 SideEffect가 발생한다면?](#-하나의-Action에서-여러-SideEffect가-발생한다면?)
+4. [🚨 SideEffect에서 다시 Action이 생길 수 있다고?](#-SideEffect에서-다시-Action이-생길-수-있다고?)
+5. [🚨 State가 바로 업데이트되지 않는다고?](#-State가-바로-업데이트되지-않는다고?)
 
 <br>
 
@@ -200,7 +200,7 @@ class BaseViewModel<Action: BaseAction, SideEffect: BaseSideEffect, State: BaseS
 
 <br>
 
-### 🚨 하나의 Action에서 여러 SideEffect가 발생한다면 ?
+### 🚨 하나의 Action에서 여러 SideEffect가 발생한다면?
 개발을 하는 도중에 사용자에 Action에 대해서 여러 개의 SideEffect가 발생하는 경우가 생겼습니다.
 
 처음 직면하게 된 상황은 버튼을 탭했을 때,
@@ -229,7 +229,7 @@ func fetchTimeline() -> SideEffectPublisher {
 
 <br>
 
-### 🚨 SideEffect에서 다시 Action이 생길 수 있다고 ?
+### 🚨 SideEffect에서 다시 Action이 생길 수 있다고?
 Merge 메서드를 통해 여러 개의 SideEffect를 방출하는 것은 원하는대로 구현해냈지만 여전히 문제 상황이 존재했습니다.
 
 바로 순서를 보장할 수 없다는 점이었는데요.
@@ -255,7 +255,7 @@ Merge 메서드를 통해 여러 개의 SideEffect를 방출하는 것은 원하
 <br>
 <br>
 
-### 🚨 State가 바로 업데이트되지 않는다고 ?
+### 🚨 State가 바로 업데이트되지 않는다고?
 검색 및 필터쪽을 구현하면서 state를 바인딩하는 시점에서 해당 state의 필터 딕셔너리의 최근값을 가지고 로직을 구현해야하는 상황이 있었습니다.
 
 하지만 왜인지 바로 업데이트가 되지 않고, 다음 바인딩 시점에서 값이 업데이트되는 것을 발견할 수 있었습니다.
