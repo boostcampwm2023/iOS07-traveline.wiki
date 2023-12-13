@@ -190,14 +190,179 @@ class BaseViewModel<Action: BaseAction, SideEffect: BaseSideEffect, State: BaseS
 
 <br>
 
-## 🚨 하나의 Action에서 여러 SideEffect가 발생한다면 ?
-개발을 하는 도중에 사용자에 Action에 대해서 여러 가지의 SideEffect가 발생하는 경우가 생겼습니다.
+### 🚨 하나의 Action에서 여러 SideEffect가 발생한다면 ?
+개발을 하는 도중에 사용자에 Action에 대해서 여러 개의 SideEffect가 발생하는 경우가 생겼습니다.
 
+처음 직면하게 된 상황은 버튼을 탭했을 때,
+
+1. 화면을 리셋하는 작업
+
+2. 서버에서 값을 불러오는 작업
+
+두 가지 모두가 수행되어야 했던 상황이었습니다.
+
+하나의 뷰를 재사용하고 있었기 때문애 바로 서버에서 값을 불러와 업데이트하면 앞선 뷰가 보이기 때문에 화면을 리셋하고, 서버에서 값을 불러와야 했습니다.
+
+이를 해결하기 위해 transform시에 하나의 Action에 대해 여러 개의 SideEffect를 방출할 수 있도록 Publishers.Merge 메서드를 사용했습니다.
+
+이 후에도 이러한 상황을 종종 마주했기에 두 개일때는 Merge, 두 개 이상일 때는 MergeMany를 사용하여 구현해나갔습니다.
+
+```Swift
+func fetchTimeline() -> SideEffectPublisher {
+    Publishers.MergeMany(
+        .just(.popToTimeline),
+        fetchTimelineCardInfo(currentState.day),
+        fetchTravelInfo()
+    ).eraseToAnyPublisher()
+}
+```
 
 <br>
 
-## 🚨 SideEffect에서 다시 Action이 생길 수 있다고 ?
+### 🚨 SideEffect에서 다시 Action이 생길 수 있다고 ?
+Merge 메서드를 통해 여러 개의 SideEffect를 방출하는 것은 원하는대로 구현해냈지만 여전히 문제 상황이 존재했습니다.
+
+바로 순서를 보장할 수 없다는 점이었는데요.
+
+위에서 언급했던 작업을 다시 보자면,
+
+1. 화면을 리셋하는 작업
+
+2. 서버에서 값을 불러오는 작업
+
+이렇게 되는데 만약 2번이 1번보다 선행된다면 어떻게 될까요 ?
+
+서버에서 값이 불러져왔는데도 불구하고 사용자는 빈 화면을 보게 되겠죠.
+
+그렇기에 이 상황의 경우 1번이 수행되고 난 후 2번이 수행된다는 순서의 보장이 필요했습니다.
+
+이를 해결하기 위해서 1번의 SideEffect의 수행이 끝난 후, Action을 보내줘서 흐름을 다시 한 번 이어가도록 하여 문제 상황을 해결했습니다.
 
 <br>
 
-## 🚨 State가 바로 업데이트되지 않는다고 ?
+<img src="https://github.com/boostcampwm2023/iOS07-traveline/assets/74968390/c6586e27-f234-43b9-a493-f7f71b58802b" width="80%">
+
+<br>
+<br>
+
+### 🚨 State가 바로 업데이트되지 않는다고 ?
+검색 및 필터쪽을 구현하면서 state를 바인딩하는 시점에서 해당 state의 필터 딕셔너리의 최근값을 가지고 로직을 구현해야하는 상황이 있었습니다.
+
+하지만 왜인지 바로 업데이트가 되지 않고, 다음 바인딩 시점에서 값이 업데이트되는 것을 발견할 수 있었습니다.
+
+이런 이유로 인해 ViewModel의 state에 바로 접근하지 않고, 매번 바인딩해서 받은 값을 넘겨주는 방식으로 단편적을 해결하고 넘어갔었는데요.
+
+이후에 state에 접근해 값을 사용하는 경우가 늘어났고, 한 박자씩 밀리는 이슈로 원하는 상황을 개발하기 위해 많은 보일러 플레이트 코드가 작성되었습니다.
+
+그래서 해당 이슈의 원인을 찾고 해결하고자 했습니다.
+
+<br>
+
+state를 바인딩하는 시점에서 발생한 이슈였기 때문에 BaseViewModel의 state 변수를 의심하게 되었고 문제점을 발견할 수 있었습니다.
+
+저희가 state를 구조체로 관리하기 때문에 이를 $키워드만 붙여서 방출된 값을 받을 수 있는 @Published를 통해 state를 선언했었는데요.
+
+이는 프로퍼티 래퍼의 형태로 **willSet** 시점에 이벤트를 방출합니다.
+
+즉, 값이 변경되기 직전에 호출되므로 저희가 예상한대로 동작하지 않고 한 단계 늦게 반영되었던 것입니다.
+
+<br>
+
+이를 해결하기 위해 CurrentValueSubject를 사용해 state를 관리하도록 수정했습니다.
+
+CurrentValueSubject는 didSet 시점에 호출되기에 업데이트된 값을 바라볼 수 있게 됩니다.
+
+하지만 해당 subject는 private(set)이나 let을 통해 선언해도 어디서든 send() 메서드를 통해 state가 변경될 가능성이 존재했는데요.
+
+이를 위해 AnyPubliser<State, Never> 형태로 방출된 값을 받을 수만 있는 state를 생성했습니다.
+
+<br>
+
+이러한 과정들을 거쳐 최종적으로 저희가 사용하고 있는 ViewModel을 완성할 수 있었습니다.
+
+```Swift
+import Combine
+import Foundation
+
+class BaseViewModel<Action: BaseAction, SideEffect: BaseSideEffect, State: BaseState> {
+    
+    // MARK: - Types
+    
+    typealias Action = Action
+    typealias SideEffect = SideEffect
+    typealias State = State
+    typealias SideEffectPublisher = AnyPublisher<SideEffect, Never>
+    
+    // MARK: - Properties
+    
+    private var cancellables = Set<AnyCancellable>()
+    
+    // MARK: - Binding Properties
+    
+    private var actions = PassthroughSubject<Action, Never>()
+    private var sideEffects = PassthroughSubject<SideEffect, Never>()
+    
+    private let stateSubject: CurrentValueSubject<State, Never> = .init(.init())
+    
+    var state: AnyPublisher<State, Never> {
+        return stateSubject.eraseToAnyPublisher()
+    }
+    
+    var currentState: State {
+        return stateSubject.value
+    }
+    
+    // MARK: - Initializer
+    
+    init() {
+        self.actions
+            .flatMap { [weak owner = self] action -> SideEffectPublisher in
+                guard let owner else { return Empty().eraseToAnyPublisher() }
+                return owner.transform(action: action)
+            }
+            .receive(on: DispatchQueue.global())
+            .sink(receiveValue: { [weak owner = self] sideEffect in
+                owner?.sideEffects.send(sideEffect)
+            })
+            .store(in: &cancellables)
+        
+        self.sideEffects
+            .scan(stateSubject.value, reduceState)
+            .receive(on: DispatchQueue.main)
+            .assign(to: \.stateSubject.value, on: self)
+            .store(in: &cancellables)
+    }
+    
+    func sendAction(_ action: Action) {
+        actions.send(action)
+    }
+    
+    func transform(action: Action) -> SideEffectPublisher {
+        return Empty().eraseToAnyPublisher()
+    }
+    
+    func reduceState(state: State, effect: SideEffect) -> State {
+        return state
+    }
+}
+```
+
+물론 지금 이 구조가 완벽하다고 할 수 없고 또 어떤 다른 문제 상황을 직면하게 될지도 모르지만
+
+여기까지가 저희 둥글둥글팀의 iOS 팀원들이 
+
+- 직접 서비스를 바탕으로 구현하고, 
+
+- 문제 상황을 직면하면서 해결하고,
+
+- 더 나은 방향으로 개선하면서
+
+구축해온 단방향 ViewModel의 이야기입니다.
+
+<br>
+
+실제로 개발을 진행하면서 상태를 디버깅하여 여러 복잡한 상황들을 해결할 수 있었고, 
+
+반대로 간단한 화면전환에서도 다른 상태를 고려해야하는 복잡한 상황도 마주할 수 있었습니다.
+
+앞으로도 더 좋은 서비스를 개발하기 위해 더 나은 개발 방향을 고민하는 traveline 이 되겠습니다 :)
