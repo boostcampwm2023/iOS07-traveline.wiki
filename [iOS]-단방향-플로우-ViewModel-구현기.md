@@ -347,6 +347,8 @@ class BaseViewModel<Action: BaseAction, SideEffect: BaseSideEffect, State: BaseS
 }
 ```
 
+<br>
+
 물론 지금 이 구조가 완벽하다고 할 수 없고 또 어떤 다른 문제 상황을 직면하게 될지도 모르지만
 
 여기까지가 저희 둥글둥글팀의 iOS 팀원들이 
