@@ -86,10 +86,118 @@ MVI 패턴 관련 안드로이드 자료들과 iOS의 단방향 플로우 아키
 
 <img width="500" alt="image" src="https://github.com/boostcampwm2023/iOS07-traveline/assets/74968390/cd566834-45f0-41af-aa5d-6177d148bb47">
 
+<br>
+<br>
 
+이제 본격적으로 구현 과정을 살펴봅시다.
+
+먼저 각 ViewModel마다 Action, SideEffect, State가 필요한데요.
+
+보다 가독성 있게, 편하게 개발하기 위해 Action과 SideEffect는 enum으로 구현했습니다.
+
+상태인 State는 불변성을 유지해야했기에 struct 구조체로 구현했습니다.
+
+ViewModel 생성 시점에 위에서 말한 흐름을 연결해두고 그 후에 sendAction으로 상태를 변경할 수 있도록 했습니다.
+
+<br>
+
+이 때, 저희의 첫 리팩토링이 진행되었습니다.
+
+ViewModel은 ViewController마다 만들어질텐데 그럼 생성시 흐름을 이어주기 위해선 매번 생성시점에 해당 코드가 추가된다는 상황에 직면했는데요.
+
+이를 BaseViewModel을 만드는 것으로 해결하고자 했습니다.
+
+BaseAction, BaseSideEffect, BaseState 프로토콜을 생성하여 각각을 채택해 구현할 수 있도록 하고,
+
+BaseViewModel을 생성하여 ViewModel들이 상속하여 transform, reduceState 메서드를 오버라이딩하여 내부를 구현하도록 했습니다.
+
+이를 통해 반복되는 코드를 줄일 수 있었고, 보다 일관된 구조로 뷰모델을 가져갈 수 있게 되었습니다.
+
+결론적으로 완성된 저희의 BaseViewModel은 이와 같습니다. 
+
+_(참고) 리팩토링을 거쳐 BaseViewModel이 변경되어 이 버전은 최종이 아닙니다 !_
+
+```Swift
+import Combine
+import Foundation
+
+class BaseViewModel<Action: BaseAction, SideEffect: BaseSideEffect, State: BaseState> {
+    
+    // MARK: - Types
+    
+    /// 사용자의 input
+    typealias Action = Action
+
+    /// 사용자의 action 후 부수효과 처리
+    /// 서버 통신 등 비동기 처리
+    typealias SideEffect = SideEffect
+
+    /// State는 immutable한 struct 구조
+    /// 어떠한 시점에도 현재의 시점을 표현하는 하나의 상태만 존재할 뿐
+    /// 그걸 바꿀 수 있는 유일한 트리거는 새로운 State를 만드는 reduceState()의 실행
+    typealias State = State
+    typealias SideEffectPublisher = AnyPublisher<SideEffect, Never>
+    
+    // MARK: - Properties
+    
+    private var cancellables = Set<AnyCancellable>()
+    
+    // MARK: - Binding Properties
+    
+    private var actions = PassthroughSubject<Action, Never>()
+    private var sideEffects = PassthroughSubject<SideEffect, Never>()
+    
+    @Published private(set) var state: State = .init()
+    
+    // MARK: - Initializer
+
+    /// Action -> SideEffect -> State 스트림 만드는 곳
+    /// sideEffect를 기준으로 reduceState()를 호출하며 새로운 State로 계속 갱신
+    init() {
+        self.actions
+            .flatMap { [weak owner = self] action -> SideEffectPublisher in
+                guard let owner else { return Empty().eraseToAnyPublisher() }
+                return owner.transform(action: action)
+            }
+            .receive(on: DispatchQueue.global())
+            .sink(receiveValue: { [weak owner = self] sideEffect in
+                owner?.sideEffects.send(sideEffect)
+            })
+            .store(in: &cancellables)
+        
+        self.sideEffects
+            .scan(state, reduceState)
+            .receive(on: DispatchQueue.main)
+            .assign(to: \.state, on: self)
+            .store(in: &cancellables)
+    }
+    
+		/// View에서 action을 받는 메서드
+    func sendAction(_ action: Action) {
+        actions.send(action)
+    }
+    
+    func transform(action: Action) -> SideEffectPublisher {
+        return Empty().eraseToAnyPublisher()
+    }
+    
+    func reduceState(state: State, effect: SideEffect) -> State {
+        return state
+    }
+}
+```
+
+
+<br>
 
 ## 🚨 하나의 Action에서 여러 SideEffect가 발생한다면 ?
+개발을 하는 도중에 사용자에 Action에 대해서 여러 가지의 SideEffect가 발생하는 경우가 생겼습니다.
+
+
+<br>
 
 ## 🚨 SideEffect에서 다시 Action이 생길 수 있다고 ?
+
+<br>
 
 ## 🚨 State가 바로 업데이트되지 않는다고 ?
