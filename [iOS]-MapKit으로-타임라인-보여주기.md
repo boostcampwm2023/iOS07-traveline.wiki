@@ -24,8 +24,7 @@ traveline 서비스에는 타임라인 화면에서 지도로 보기를 누르�
 <br>
 
 ## 📍 TLMarkerAnnotation 만들기
-타임라인 장소마다 해당 위,경도에 마커를 찍어주고, 해당 마커를 선택했을 때 타임라인 카드를 노출하고 다시 선택 시 상세 화면으로 이동하기 위해  
-TLMarkerAnnotation에 정보를 가지고 있게 했습니다.
+타임라인 장소마다 해당 위,경도에 마커를 찍어주고, 해당 마커를 선택했을 때 타임라인 카드를 노출하고 다시 선택 시 상세 화면으로 이동하기 위해 TLMarkerAnnotation에 정보를 가지고 있게 했습니다.
 
 ~~~swift
 final class TLMarkerAnnotation: NSObject, MKAnnotation {
