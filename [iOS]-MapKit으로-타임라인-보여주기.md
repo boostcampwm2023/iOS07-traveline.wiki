@@ -41,6 +41,8 @@ final class TLMarkerAnnotation: NSObject, MKAnnotation {
 }
 ~~~
 
+<br>
+
 ## 🚨 마커 이미지의 위치?
 실제로 지도에 마커를 그렸을 때 마커 이미지의 위치가 기대한 것과 다르게 나오는 문제가 있었습니다.  
 
@@ -60,3 +62,10 @@ func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnota
     return annotationView
 }
 ~~~
+
+<br>
+
+## 🚨 클러스터링?
+타임라인을 더 많이 만들게되고 마커의 수가 많아져 마커 간의 간격이 좁아지면, 지도에서 해당 위치의 마커를 선택하기 어렵다는 것을 느끼게 되었습니다.  
+
+그래서 현재 MapKit Annotation의 displayPriority를 활용해 간단하게 클러스터링을 적용해보려고 하고 있습니다! 🙌
