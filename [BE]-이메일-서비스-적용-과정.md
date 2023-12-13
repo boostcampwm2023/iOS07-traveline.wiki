@@ -58,6 +58,47 @@ Sendgrid와 Mailchimp의 경우 한국어 자료를 찾을 수 없어서 후순�
 ## 구현 과정
 물론 최종적으로는 AWS SES를 이용해야겠다고 결심했으나 자료가 많지 않아 구현에 얼마나 시간이 소요될 지 예상하기 어려운 상황이었다. 그래서 일단은 모듈을 사용해서 구현해두고, 추후 이메일 서비스로 마이그레이션 하기로 결정했다.
 
+### 모듈 이용
+- 모듈 설치
+  `@nest-modules/mailer`가 `nodemailer` 기반이므로 둘 다 설치해준다.
+  ```shell
+  npm install nodemailer @nest-modules/mailer
+  ```
+- `app.module.ts`에 Mailer Module 의존성 추가
+  나는 gmail을 사용하였는데, 다른 메일을 사용할 경우 `host`를 수정해주면 된다.
+
+  `template` 부분은 메일 본문에 템플릿을 사용 할 경우에만 적어주면 된다. 나는 ejs 파일을 템플릿으로 이용하였기 때문에 추가해주었다.
+  ejs 파일을템플릿으로 이용하기 위해서는 별도의 모듈 설치가 필요하다.
+  ```shell
+  npm install ejs @types/ejs
+  ```
+
+  ```tsx
+  MailerModule.forRootAsync({
+      useFactory: () => ({
+        transport: {
+          host: 'smtp.gmail.com',
+          port: 587,
+          auth: {
+            user: process.env.EMAIL_ADDRESS,
+            pass: process.env.EMAIL_PASSWORD,
+          },
+        },
+        defaults: {
+          from: `"no-reply" <${process.env.EMAIL_ADDRESS}>`,
+        },
+        preview: true,
+        template: {
+          dir: __dirname + '/../views/',
+          adapter: new EjsAdapter(),
+          options: {
+            strict: true,
+          },
+        },
+      }),
+    })
+  ```
+
 
 
 
