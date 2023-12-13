@@ -11,6 +11,7 @@
 - be-develop
     - be-feature/#이슈번호-기능이름
 
+> [!NOTE]
 > **마일스톤 단위**로 완료 시 `main` 브랜치에 `merge` 합니다.
 
 <br>
