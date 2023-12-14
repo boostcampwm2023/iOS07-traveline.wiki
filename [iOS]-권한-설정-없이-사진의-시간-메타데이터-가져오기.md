@@ -9,7 +9,7 @@
 ## ？ 어떤 방식으로 앨범에 접근할까
 앨범에 접근해서 사진을 선택할 수 있는 방식은 
 - UIImagePickerController
-- PHPickerViewController 
+- PHPickerViewController ✅
 
 두 가지가 있습니다.
 
