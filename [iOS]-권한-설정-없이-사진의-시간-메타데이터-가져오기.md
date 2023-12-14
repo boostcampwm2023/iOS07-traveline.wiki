@@ -63,6 +63,7 @@ PHPicker는 위의 그림과 같이 앱의 프로세스 외부에서 실행됩�
 
 사용자가 실제로 선택한 사진만이 앱으로 전달될 뿐이죠.
 
+<br>
 
 ## ⏳ 시간 메타데이터 가져오기
 그렇다면 이제 선택한 사진의 시간 메타데이터를 가져와봅시다.
@@ -320,6 +321,12 @@ imageResult.itemProvider.loadDataRepresentation(forTypeIdentifier: UTType.image.
 
 <br>
 
+### 📱 실제 동작 화면
+
+<img src="https://github.com/boostcampwm2023/iOS07-traveline/assets/74968390/a4e5f4bb-a655-4aea-953c-68355f03fe11" width="325">
+
+<br>
+<br>
 
 #### 참고 자료
 
