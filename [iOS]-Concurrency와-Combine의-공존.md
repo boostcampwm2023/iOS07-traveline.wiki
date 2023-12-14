@@ -58,9 +58,44 @@ extension HomeViewModel {
 ```
 
 <br>
+
+## ♻️ 변환 간의 개선
 다만, Concurrency에서 Combine으로 변환하는 작업 자체가 그다지 부드럽진 않은 것 같았어요.
 
-예를 들어, Concurrency는 Combine의 Future를 대체할 수 있다고 공식문서에서 얘기하는데 결국 Combine으로 변환하는 작업에서 Future를 사용하게 된다던지..
+예를 들어, Concurrency는 Combine의 Future를 대체할 수 있다고 공식문서에서 얘기하는데 결국 Combine으로 변환하는 작업에서는 Future를 사용하게 된다던지..
 
+저희는 UseCase에 Concurrency를 Combine으로 변환하는 역할을 맡겼는데, 아래와 같은 사용하기 불편한 보일러플레이트가 지속적으로 발생했습니다. 🥲  
+
+![스크린샷 2023-12-14 오전 11 35 39](https://github.com/boostcampwm2023/iOS07-traveline/assets/51712973/73eb7af0-d02a-4a0c-bc4c-49e73c9d1d51)
 <br>
-<img width="1000" src="https://github.com/boostcampwm2023/iOS07-traveline/assets/51712973/dce15436-75ea-47ed-a8fe-5ea6bd7a1b21">
+
+UseCase에서 비즈니스 로직을 적용하고 Combine으로 변환해주는 작업은 아주 빈번한 일이라 좀 더 편하고 읽기 쉽게 개선할 수 없을지 처음부터 고민이 되었습니다.  
+그래서 Future의 extension으로 async를 깔끔하게 변환할 수 있는 convenience init을 구현해봤어요!
+
+~~~swift
+extension Future where Failure == Error {
+    
+    /// async 응답 결과를 Future publisher로 변환합니다.
+    /// - Parameter asyncFulfill: 변환할 async 응답
+    convenience init(_ asyncFulfill: @escaping () async throws -> Output) {
+        self.init { promise in
+            Task {
+                do {
+                    let result = try await asyncFulfill()
+                    promise(.success(result))
+                } catch {
+                    promise(.failure(error))
+                }
+            }
+        }
+    }
+}
+~~~
+
+기존에 매번 Task-do-catch로 결과값을 처리해줬는데, Future 생성자 내부에서 반복되는 로직을 처리해주도록 해봤습니다. 🙂  
+그래서 이젠 아래와 같이 UseCase에서 좀 더 간결하고 직관적으로 변환해줄 수 있게 되었어요!
+
+![스크린샷 2023-12-14 오전 11 12 53](https://github.com/boostcampwm2023/iOS07-traveline/assets/51712973/dbb0e875-fb13-4b46-af8e-5a2079539e13)
+
+확실히 뎁스가 줄어드니 사용하고 읽는데 도움이 많이 되는 것 같습니다 :)
+
