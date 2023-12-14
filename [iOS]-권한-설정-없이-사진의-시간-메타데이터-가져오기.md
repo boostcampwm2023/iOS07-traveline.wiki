@@ -49,7 +49,7 @@ PHPicker는 다음과 같은 특징을 가집니다.
 
 좀 더 자세하게 살펴보자면,
 
-<img src="https://github.com/boostcampwm2023/iOS07-traveline/assets/74968390/ccfa1358-00e1-4974-a21f-388f77206d63" width="60%">
+<img src="https://github.com/boostcampwm2023/iOS07-traveline/assets/74968390/ccfa1358-00e1-4974-a21f-388f77206d63" width="70%">
 
 PHPicker는 위의 그림과 같이 앱의 프로세스 외부에서 실행됩니다.
 
@@ -59,7 +59,7 @@ PHPicker는 위의 그림과 같이 앱의 프로세스 외부에서 실행됩�
 
 그렇기에 앱은 실제로 picker에 직접 접근할 수도 없고, picker 콘텐츠의 스크린샷조차 찍을 수 없습니다.
 
-<img src="https://github.com/boostcampwm2023/iOS07-traveline/assets/74968390/124b7cc6-52ac-4041-8d25-42461061b9d6" width="60%">
+<img src="https://github.com/boostcampwm2023/iOS07-traveline/assets/74968390/124b7cc6-52ac-4041-8d25-42461061b9d6" width="70%">
 
 사용자가 실제로 선택한 사진만이 앱으로 전달될 뿐이죠.
 
