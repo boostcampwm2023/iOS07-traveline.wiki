@@ -39,5 +39,35 @@ PHPicker는 다음과 같은 특징을 가집니다.
 <br>
 
 ### 📷 PHPicker
+그 이유는 PHPicker 동작 방식에 있는데요.
+
+기본적으로 비공개로 제공되며 사용자 사진 라이브러리에 직접 액세스하지 않습니다.
+
+그래서 사진 라이브러리 액세스에 대한 요청을 보여주지 않게되며 결론적으로 사용자가 선택한 사진 및 비디오만 제공되죠.
+
+<br>
+
+좀 더 자세하게 살펴보자면,
+
+<img src="https://github.com/boostcampwm2023/iOS07-traveline/assets/74968390/ccfa1358-00e1-4974-a21f-388f77206d63" width="60%">
+
+PHPicker는 위의 그림과 같이 앱의 프로세스 외부에서 실행됩니다.
+
+앱 내에서 실행되는 것처럼 보이지만 실제로는 앱의 위에 랜더링되는 별도의 프로세스에서 실행됩니다.
+
+<br>
+
+그렇기에 앱은 실제로 picker에 직접 접근할 수도 없고, picker 콘텐츠의 스크린샷조차 찍을 수 없습니다.
+
+<img src="https://github.com/boostcampwm2023/iOS07-traveline/assets/74968390/124b7cc6-52ac-4041-8d25-42461061b9d6" width="60%">
+
+사용자가 실제로 선택한 사진만이 앱으로 전달될 뿐이죠.
+
 
 ### ⏳ 시간 메타데이터 가져오기
+그렇다면 이제 선택한 사진의 시간 메타데이터를 가져와봅시다.
+
+
+
+
+[wwdc-meet the new photos picker](https://developer.apple.com/videos/play/wwdc2020/10652/)
