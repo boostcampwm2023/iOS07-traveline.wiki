@@ -1,10 +1,10 @@
 # 목차
 1. [이슈](#이슈)
 2. [삽질 과정](#삽질-과정)
-3. [시도① @UploadedFile() 사용 ❌](#시도①-@UploadedFile()-사용-❌)
-4. [시도② @UploadedFile() 사용 & dto에서 image 제거](#시도②-@UploadedFile()-사용-&-dto에서-image-제거)
-5. [시도③ @UploadedFile() 사용 & dto에서 image 사용](#시도③-@UploadedFile()-사용-&-dto에서-image-사용)
-6. [결론](#결론)
+3. [시도① @UploadedFile() 사용 ❌](#시도1-uploadedfile-사용-)
+4. [시도② @UploadedFile() 사용 & dto에서 image 제거](#시도2-uploadedfile-사용--dto에서-image-제거)
+5. [시도③ @UploadedFile() 사용 & dto에서 image 사용](#시도3-uploadedfile-사용--dto에서-image-사용)
+6. [최종 결론](#최종-결론)
 
 ***
 
