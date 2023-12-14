@@ -1,11 +1,11 @@
-### 비대칭 키 암호화
+## 비대칭 키 암호화
 
 - 암호화와 복호화를 위해 사용하는 키가 다르다.
 - `smile`을 `key1`이라는 키로 암호화 했다면, 복호화 할 때에는 `key1`을 사용할 수 없다. `key2`라는 키로 복호화 해야 한다.
 - 애플 측은 본인들의 비밀키로 암호화 한 `IdentityToken`을 넘겨준다.
 - API 서버는 애플 측에 실시간으로 변하는 공개 키를 요청해서 `IdentityToken`을 복호화한다.
 
-### 로직
+## Apple Login 로직
 
 ![traveline 로그인 로직](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/8bb396b5-7bc8-44bf-b014-810d93e84ca5)
 
@@ -27,7 +27,7 @@
     
     GET https://appleid.apple.com/auth/keys
     
-    ![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/2fd3892c-b804-4fa2-a04b-b6a07f6de5c7/e1fb4117-f42a-4d7b-8016-c8d74f956f0d/Untitled.png)
+    ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/c9cb2f64-cfb6-4cc5-b3b7-d0d82bd2ee8b)
     
 5. identity token의 헤더는 base64로 암호화되어있으므로 헤더를 복호화 한다.
 6. 복호화 한 헤더의 `kid-alg` 쌍을 4번에서 받아온 3개 키들의 `kid-alg`쌍과 비교한다.
@@ -45,12 +45,11 @@
     
     payload의 sub 값은 사용자마다 고유한 값이다. (우리 서비스에서 `resource_id`로 이용하게 될 것이다.)
     
-10. `resourc_id`가존재하는지 DB를 검색한다.
+10. 얻은 sub 값에 해당하는 `resourc_id`가 존재하는지 DB를 검색한다.
     
-    있으면 사용자 정보를 받아온다.
+    있으면 사용자 정보를 받아오고, 없으면 사용자를 생성하여 정보를 받아온다.
     
-    없으면 사용자를 생성하여 정보를 받아온다.
+11. 사용자 `id` (우리 서비스 자체 uuid)를 넣은 `access token`과 `refresh token`을 반환한다.
+
+## Apple Revoke 로직
     
-11. 사용자 id (우리 서비스 자체 uuid)를 넣은 access token과 refresh token을 반환한다.
-    
-    access token의 유효기간은 6시간, refresh token의 유효기간은 30일이다.
