@@ -280,7 +280,9 @@ AWS의 [이 문서](https://docs.aws.amazon.com/ko_kr/ses/latest/dg/send-email-a
      이렇게 등록하면 된다. 등록 후에 하루 정도 기다리면 성공 표시가 뜬다. 
   5. 애플 개발자 계정에 도메인과 이메일을 등록한다. 
 
-     나는 `no-reply@traveline.store`로 메일을 전송할 예정이라 이메일은 저걸로 등록하고, 도메인은 `traveline.store`로 등록했다. `mail.traveline.store`로 도메인을 등록해야되나 싶어서 걱정했는데 테스트 하니 잘 돌아가기는 한다. 개발자 계정에 이메일과 도메인을 등록하는 과정은 내가 한 게 아니라 JK님께서 해주신 작업이라 자세히는 모른다. [공식문서](https://developer.apple.com/kr/help/account/configure-app-capabilities/configure-private-email-relay-service)와 [이 글](https://lidium.tistory.com/40)을 참고하여 부탁드렸다.
+     나는 `no-reply@traveline.store`로 메일을 전송할 예정이라 이메일은 저걸로 등록하고, 도메인은 `traveline.store`로 등록했다. `mail.traveline.store`로 도메인을 등록해야되나 싶어서 걱정했는데 테스트 하니 메일이 잘 전송되었다. 개발자 계정에 이메일과 도메인을 등록하는 과정은 내가 한 게 아니라 JK님께서 해주신 작업이라 자세히는 모른다. [공식문서](https://developer.apple.com/kr/help/account/configure-app-capabilities/configure-private-email-relay-service)와 [이 글](https://lidium.tistory.com/40)을 참고하여 부탁드렸다.
+
+     혹시 SPF 등록이 제대로 되었는지 확인하고 싶다면, AWS SES를 이용해 Gmail로 메일을 보낸 뒤 [이 글](https://support.google.com/a/answer/10685928?hl=ko)을 참고하여 의도대로 등록이 되었는지 확인하면 된다.
 
 
 
