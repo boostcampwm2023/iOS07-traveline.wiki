@@ -260,11 +260,31 @@ AWS의 [이 문서](https://docs.aws.amazon.com/ko_kr/ses/latest/dg/send-email-a
   2. 도메인을 클릭하면 인증 관련 정보가 뜬다.
 
      나는 이미 인증 작업을 완료하여 아래 화면과 같이 뜬다.
+
      ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/e585e3ec-f6f1-4e77-93cd-1d7f2cdee3e5)
   3. MAIL FROM 도메인을 지정해준다.
 
      나는 대충 `mail.traveline.store`로 설정했는데 사실 하위 도메인은 뭘로 하든 크게 상관 없을 것 같다.
+
      ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/05962ddb-f0c0-430f-b640-e846a75a6a89)
+  4. 이제 네임서버에 MX, TXT 등록을 해준다. 
+
+     ![image](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/5df98459-36fa-4013-b487-2b4a27f581b2)
+
+     조금 헷갈릴 수 있는데, 가비아 기준
+
+     유형 TXT 이름 mail (mail.traveline.store 아님!) 값 feedback-smtp.ap-northeast-2.amazonses.com 우선순위 10
+
+     유형 MX 이름 mail (mail.traveline.store 아님!) 값 "v=spf1 include:amazonses.com ~all"
+
+     이렇게 등록하면 된다. 등록 후에 하루 정도 기다리면 성공 표시가 뜬다. 
+  5. 이제 애플 개발자 계정에 도메인과 이메일을 등록한다. 
+
+     나는 `no-reply@traveline.store`로 메일을 전송할 예정이라 이메일은 저걸로 등록하고, 도메인은 `traveline.store`로 등록했다.
+
+     `mail.traveline.store`로 도메인을 등록해야되나 싶어서 걱정했는데 테스트 하니 잘 돌아가기는 한다.
+
+     개발자 계정에 이메일과 도메인을 등록하는 과정은 내가 한 게 아니라 JK님께서 해주신 작업이라 자세히는 모른다. [공식문서](https://developer.apple.com/kr/help/account/configure-app-capabilities/configure-private-email-relay-service)와 [이 글](https://lidium.tistory.com/40)을 참고하여 부탁드렸다.
 
 
 
