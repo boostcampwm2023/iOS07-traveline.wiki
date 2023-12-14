@@ -74,4 +74,30 @@
     
 7. 애플에 access token과 refresh token을 요청한다. (revoke 요청에 필요하기 때문)
     
-    요청하기 위해서는
+    요청하기 위해서는 authorization code, client id, client secret이 필요하다. client id는 identity token을 decode 하면 얻을 수 있고, client secret은 내가 직접 만들어야 한다.
+    
+    **요청을 보낼 때 주의할 점이 있는데, 요청 헤더에 `'Content-Type': 'application/x-www-form-urlencoded'`를 설정하지 않으면 동작하지 않는다!!!!!!!!**
+    
+8. client secret을 만든다. 
+    
+    client secret은 client id를 이용해서 만들고, 이 외에 apple team id, apple key id, p8 key가 필요하다.
+    
+    ```tsx
+    const payload = {
+      iss: process.env.TEAM_ID,
+      iat,
+      exp,
+      aud: 'https://appleid.apple.com',
+      sub: clientId,
+    }; 
+    ```
+    
+    payload를 위와 같이 구성하되, 유효기간은 30일을 넘으면 안된다. (왜인지는 모르지만 오류가 난다고 한다.) iat과 exp는 각각 발행일자와 만료일자이다.
+    
+    header의 `alg` 값은 `ES256`으로, `kid`는 apple key id로 설정한 뒤 p8 key로 서명하면 된다.
+    
+9.  access token과 refresh token을 성공적으로 받았다면 revoke (탈퇴)를 요청해야 한다. 요청하기 위해서는 client id, client secret, access token과 refresh token 중 하나가 필요하다. 앞서 얻은 값들로 body를 구성하여 요청을 보낸다.
+    
+    **요청을 보낼 때 주의할 점이 있는데, 요청 헤더에 `'Content-Type': 'application/x-www-form-urlencoded'`를 설정하지 않으면 동작하지 않는다!!!!!!!!**
+    
+    200 응답이 오면 드디어 성공이다.
