@@ -2,8 +2,8 @@
 
 1. [들어가며...](#1-들어가며)
 2. [인프라 구축](#2-인프라-구축)
-3. [Docker](#3-Docker)
-4. [GitHub Actions](#4-GitHub-Actions)
+3. [Docker 설치](#3-Docker-설치)
+4. [GitHub Actions 작성](#4-GitHub-Actions-작성)
 
 ***
 
@@ -41,7 +41,7 @@
 <br>
 <br>
 
-## 3. Docker
+## 3. Docker 설치
 
 - Ubuntu 서버에서 docker를 설치한다.
 
@@ -58,4 +58,106 @@
 <br>
 
 
-## 4. GitHub Actions
+## 4. GitHub Actions 작성
+
+### 원하는 기능
+
+- `be-develop`와 `main` 브랜치에 push 될 때마다 배포하고 싶다.
+- GitHub Repository를 도커 이미지로 생성하고 싶다.
+- Ubuntu 서버에서 위에서 생성한 도커 이미지를 실행하고 싶다.
+
+### `be-develop`와 `main` 브랜치에 push 될때마다 배포하고 싶다.
+
+```yml
+name: CD
+
+on:
+  push:
+    branches: [be-develop, main]
+```
+
+- name: GitHub Actions 워크플로우 이름 설정
+- on: 트리거 이벤트 지정
+    - push 이벤트 발생 시,
+       - `be-develop` 또는 `main` 브랜치로의 push인지 감지하여 워크플로우 실행
+
+### 기본 설정
+
+```yml
+name: CD
+
+on:
+  push:
+    branches: [be-develop, main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout...
+        uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18.x
+```
+
+- jobs: `deploy`라는 job이 정의됨
+- runs-on: deploy는 `ubuntu-latest` 환경에서 실행
+- steps: job이 수행할 각 단계
+- uses: GitHub Marketplace에 호스팅된 액션 참조 & 사용
+- with: 액션 사용 시 필요한 추가 매개변수 설정
+
+### GitHub Repository를 도커 이미지로 생성하고 싶다.
+
+```yml
+name: CD
+
+on:
+  push:
+    branches: [be-develop, main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout...
+        uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18.x
+
+      - name: Install package
+        run: |
+          cd BE
+          npm ci
+
+      - name: Docker Login
+        run: docker login -u ${{ secrets.DOCKER_ID }} -p ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build Docker
+        run: |
+          cd BE
+          docker build -f Dockerfile -t traveline/traveline-docker .
+
+      - name: Push Docker
+        run: |
+          cd BE
+          docker push traveline/traveline-docker:latest
+```
+
+- `name: Install package`
+    - run: Install package에서 실행할 스크립트 정의
+    - 백엔드 개발 폴더인 `BE`로 이동 및 필요한 모듈 설치
+- `name: Docker Login`
+    - Docker 아이디와 비밀번호를 통해 도커에 로그인
+    - 도커 아이디와 비밀번호는 GitHub Secrets에 등록해두었음
+- `name: Build Docker`
+    - 백엔드 서버를 도커로 띄울 것이므로, BE 폴더로 이동하여 빌드 → `traveline/traveline-docker` 이미지 생성
+- `name: Push Docker`
+    - BE 폴더에서 컨테이너를 생성하였으므로, 다시 BE 폴더로 이동하여 도커 이미지를 Docker Hub에 푸시
+
+###
