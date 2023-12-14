@@ -53,3 +53,25 @@
 
 ## Apple Revoke 로직
     
+![traveline 탈퇴 로직](https://github.com/boostcampwm2023/iOS07-traveline/assets/138637345/14c52aca-ed22-4762-878d-fba948bdc859)
+
+1. 클라이언트 측에서는 Apple 서버에 로그인 요청을 보내고, 그 결과로 받은 idToken과 authorizationCode를 요청 body에 담아 보낸다.
+    
+    탈퇴를 하려는데 로그인 요청을 다시 보내는 이유
+    
+    - 탈퇴를 하려면 refresh token이나 access token 중 하나가 필요하다.
+    - 이 두 토큰은 로그인 시 제공되는 identity token , authorization code 내의 정보를 알아야만 요청이 가능하다. 그리고 두 토큰의 유효기간은 굉장히 짧다. (10분, 5분)
+        
+        왜 회원가입 때 미리 받아두지 않았냐 → 유효기간이 짧기 때문…
+        
+2. 로그인 상태를 확인한다. (가드)
+3. 가드에서 추출한 `access token`에 담겨있던 `id`를 받아온다. 
+4. `id`를 이용해 유저의 `resoure_id`를 추출한다.
+5. `idToken`을 verify한다. (로그인 로직의 4 - 9번 과정)
+6. `id`를 이용해 추출한 `resource_id`와 `idToken`의 `sub`을 비교한다.
+    
+    `sub`은 `identity token`내의 회원 고유 불변값이라 가입 시 `sub` 값을 `resource_id`로 저장하기 때문이다.
+    
+7. 애플에 access token과 refresh token을 요청한다. (revoke 요청에 필요하기 때문)
+    
+    요청하기 위해서는
